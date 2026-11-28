@@ -1,6 +1,6 @@
 cask "beltr" do
-  version "1.75.0"
-  sha256 "26573b58911b3e4580c578228b5973fc4e325eddb6bd2bf293c9e4ba98fa8587"
+  version "1.76.0"
+  sha256 "3283a6563df83a00babedefee79bc2742aac8e28f5a6aafe760a77507b3d43ca"
 
   url "https://github.com/CasaVargas/beltr-releases/releases/download/v#{version}/Beltr-#{version}-arm64.dmg"
   name "Beltr"
