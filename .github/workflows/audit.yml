@@ -12,6 +12,9 @@ jobs:
     runs-on: macos-latest
     steps:
       - uses: actions/checkout@v5
+        with:
+          # Full history, so the PR's changed casks can be diffed against its base.
+          fetch-depth: 0
 
       # brew audit only accepts casks by tap name, so the checkout has to be
       # installed as the CasaVargas/tap tap. Symlinking the checkout in (rather
@@ -34,7 +37,21 @@ jobs:
         # hit the rate limit.
         env:
           HOMEBREW_GITHUB_API_TOKEN: ${{ github.token }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        # On a PR, only the casks it changes are audited. Auditing the others
+        # fails whenever two apps release together: each bump PR still carries
+        # the other cask's old version, which livecheck flags as out of date.
+        # A PR that touches no cask (or a manual run) audits them all.
         run: |
-          for cask in Casks/*.rb; do
+          casks=()
+          if [ -n "$BASE_SHA" ]; then
+            while IFS= read -r f; do
+              [ -f "$f" ] && casks+=("$f")
+            done < <(git diff --name-only "$BASE_SHA"...HEAD -- 'Casks/*.rb')
+          fi
+          if [ ${#casks[@]} -eq 0 ]; then
+            casks=(Casks/*.rb)
+          fi
+          for cask in "${casks[@]}"; do
             brew audit --cask --online "casavargas/tap/$(basename "$cask" .rb)"
           done
