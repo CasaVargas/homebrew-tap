@@ -1,6 +1,6 @@
 cask "nimbus" do
-  version "1.9.2"
-  sha256 "fb621bd7ad5e7db766bd793a585c72a8225aae1bd003f59c4cef1d00b6136bbd"
+  version "1.10.0"
+  sha256 "c6fde874f211b93a6bea82beb1a4e65f6d2cb56c07f2f54a5c527ed29588f5df"
 
   url "https://github.com/CasaVargas/Nimbus/releases/download/v#{version}/Nimbus-#{version}.dmg"
   name "Nimbus"
